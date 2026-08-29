@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Order Success | SmartCart{% endblock %}
+{% block content %}
+<div class="page-card form-card">
+    <h1 class="page-title" style="color:var(--success);">Order Confirmed</h1>
+
+    <div class="card" style="margin-bottom:18px;">
+        <p><strong>Order ID:</strong> {{ order.order_id }}</p>
+        <p><strong>Payment ID:</strong> {{ order.razorpay_payment_id }}</p>
+        <p><strong>Amount Paid:</strong> ₹{{ order.amount }}</p>
+        <p><strong>Order Date:</strong> {{ order.created_at }}</p>
+    </div>
+
+    <div class="card" style="margin-bottom:18px;">
+        <h3 style="margin-top:0;">Shipping Address</h3>
+        <p>{{ order.shipping_name }}</p>
+        <p>{{ order.shipping_phone }}</p>
+        <p>{{ order.shipping_address }}</p>
+        <p>{{ order.shipping_city }}, {{ order.shipping_state }} - {{ order.shipping_pincode }}</p>
+    </div>
+
+    <h2 class="page-title" style="font-size:22px;">Order Summary</h2>
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Price</th>
+            </tr>
+            {% for it in items %}
+            <tr>
+                <td>{{ it.product_name }}</td>
+                <td>{{ it.quantity }}</td>
+                <td>₹{{ it.price }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="actions" style="margin-top:18px;">
+        <a class="btn" href="/user/download-invoice/{{ order.order_id }}">Download Invoice (PDF)</a>
+        <a class="btn light" href="/user/products">Continue Shopping</a>
+        <a class="btn secondary" href="/user/my-orders">My Orders</a>
+    </div>
+</div>
+{% endblock %}

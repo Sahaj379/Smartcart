@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Order Details | SmartCart{% endblock %}
+{% block content %}
+<div class="page-card form-card">
+    <h1 class="page-title">Order #{{ order.order_id }}</h1>
+
+    <div class="card" style="margin-bottom:18px;">
+        <p><strong>Customer ID:</strong> {{ order.user_id }}</p>
+        <p><strong>Payment Status:</strong> {{ order.payment_status }}</p>
+        <p><strong>Current Status:</strong> {{ order.order_status }}</p>
+        <p><strong>Total Amount:</strong> ₹{{ order.amount }}</p>
+
+        <form method="POST" action="/admin/update-order-status/{{ order.order_id }}" style="margin-top:16px;">
+            <label>Update Status</label>
+            <select name="status">
+                <option value="Pending">Pending</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Packed">Packed</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Delivered">Delivered</option>
+            </select>
+            <div style="margin-top:12px;">
+                <button class="btn" type="submit">Update Status</button>
+            </div>
+        </form>
+    </div>
+
+    <h2 class="page-title" style="font-size:22px;">Items</h2>
+
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Price</th>
+            </tr>
+            {% for it in items %}
+            <tr>
+                <td>{{ it.product_name }}</td>
+                <td>{{ it.quantity }}</td>
+                <td>₹{{ it.price }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+{% endblock %}

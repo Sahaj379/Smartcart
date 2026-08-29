@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | SmartCart{% endblock %}
+{% block content %}
+<div class="hero">
+    <h1 class="page-title">Welcome, {{ admin_name }}</h1>
+    <p class="subtitle">Manage products, profiles, and all customer orders from one place.</p>
+
+    <div class="grid" style="margin-top:20px;">
+        <div class="card">
+            <h3>Products</h3>
+            <p class="meta">Add, edit, view, and delete items.</p>
+            <a class="btn" href="/admin/item-list">Open</a>
+        </div>
+        <div class="card">
+            <h3>Orders</h3>
+            <p class="meta">Track payment and delivery status.</p>
+            <a class="btn" href="/admin/orders">Open</a>
+        </div>
+        <div class="card">
+            <h3>Profile</h3>
+            <p class="meta">Update admin name, email, password, photo.</p>
+            <a class="btn" href="/admin/profile">Open</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

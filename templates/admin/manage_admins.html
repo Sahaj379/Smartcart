@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Admins{% endblock %}
+
+{% block content %}
+<h2>All Admins</h2>
+
+<table border="1" cellpadding="10">
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Role</th>
+</tr>
+
+{% for admin in admins %}
+<tr>
+    <td>{{ admin.admin_id }}</td>
+    <td>{{ admin.name }}</td>
+    <td>{{ admin.email }}</td>
+    <td>{{ admin.role }}</td>
+</tr>
+{% endfor %}
+
+</table>
+{% endblock %}

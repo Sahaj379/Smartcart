@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SmartCart{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <a class="brand" href="/">SmartCart</a>
+
+    <div class="nav-links">
+        {% if session.get('user_id') %}
+            <a href="/user-dashboard">Dashboard</a>
+            <a href="/user/products">Products</a>
+            <a href="/user/cart">Cart ({{ session.get('cart')|length if session.get('cart') else 0 }})</a>
+            <a href="/user/my-orders">My Orders</a>
+            <a href="/user-logout">Logout</a>
+
+        {% elif session.get('admin_id') %}
+            <a href="/admin-dashboard">Dashboard</a>
+            <a href="/admin/add-item">Add Product</a>
+            <a href="/admin/item-list">Products</a>
+            <a href="/admin/orders">Orders</a>
+
+            {% if session.get('admin_role') == 'super_admin' %}
+                <a href="/admin/manage-admins">Manage Admins</a>
+            {% endif %}
+
+            <a href="/admin/profile">Profile</a>
+            <a href="/admin-logout">Logout</a>
+
+        {% else %}
+            <a href="/admin-signup">Admin Signup</a>
+            <a href="/admin-login">Admin Login</a>
+            <a href="/user-register">User Register</a>
+            <a href="/user-login">User Login</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-stack">
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</div>
+
+<div class="footer">
+    SmartCart © 2026
+</div>
+
+</body>
+</html>

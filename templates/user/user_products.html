@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Products | SmartCart{% endblock %}
+{% block content %}
+<div class="page-card">
+    <h1 class="page-title">All Products</h1>
+
+    <form method="GET" action="/user/products" class="actions" style="margin-bottom:18px;">
+        <div style="flex:1; min-width:220px;">
+            <input type="text" name="search" placeholder="Search product..." value="{{ request.args.get('search', '') }}">
+        </div>
+        <div style="min-width:220px;">
+            <select name="category">
+                <option value="">All Categories</option>
+                {% for cat in categories %}
+                <option value="{{ cat.category }}" {% if request.args.get('category') == cat.category %}selected{% endif %}>
+                    {{ cat.category }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <button class="btn" type="submit">Filter</button>
+    </form>
+
+    <div class="grid">
+        {% for product in products %}
+        <div class="card">
+            <img src="/static/uploads/product_images/{{ product.image }}" alt="{{ product.name }}">
+            <h3>{{ product.name }}</h3>
+            <div class="meta">{{ product.category }}</div>
+            <p><strong>₹{{ product.price }}</strong></p>
+
+            <div class="actions">
+                <a class="btn light" href="/user/product/{{ product.product_id }}">View</a>
+                <a class="btn" href="/user/add-to-cart/{{ product.product_id }}">Add to Cart</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

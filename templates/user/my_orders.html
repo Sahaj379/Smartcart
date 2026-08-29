@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}My Orders | SmartCart{% endblock %}
+{% block content %}
+<div class="page-card">
+    <h1 class="page-title">My Orders</h1>
+
+    {% if orders|length == 0 %}
+        <p>You have not placed any orders yet.</p>
+        <a class="btn" href="/user/products">Start Shopping</a>
+    {% else %}
+        <div class="grid">
+            {% for order in orders %}
+            <div class="card">
+                <h3>Order #{{ order.order_id }}</h3>
+                <p class="meta">Date: {{ order.created_at }}</p>
+                <p><strong>Amount:</strong> ₹{{ order.amount }}</p>
+                <p><strong>Status:</strong> {{ order.order_status }}</p>
+                <p><strong>Payment:</strong> {{ order.payment_status }}</p>
+
+                <div class="actions">
+                    <a class="btn" href="/user/order-success/{{ order.order_id }}">View</a>
+                    <a class="btn secondary" href="/user/download-invoice/{{ order.order_id }}">Invoice</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

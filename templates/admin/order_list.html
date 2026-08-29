@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Orders | SmartCart{% endblock %}
+{% block content %}
+<div class="page-card">
+    <h1 class="page-title">All Customer Orders</h1>
+
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Order ID</th>
+                <th>User</th>
+                <th>Amount</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order.order_id }}</td>
+                <td>{{ order.username }}</td>
+                <td>₹{{ order.amount }}</td>
+                <td><span class="badge success">{{ order.payment_status }}</span></td>
+                <td><span class="badge pending">{{ order.order_status }}</span></td>
+                <td>{{ order.created_at }}</td>
+                <td><a class="btn" href="/admin/order/{{ order.order_id }}">View</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+{% endblock %}

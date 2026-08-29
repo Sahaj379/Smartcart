@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Update Product | SmartCart{% endblock %}
+{% block content %}
+<div class="page-card form-card">
+    <h1 class="page-title">Update Product</h1>
+
+    <form method="POST" action="/admin/update-item/{{ product.product_id }}" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>Product Name</label>
+            <input type="text" name="name" value="{{ product.name }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Description</label>
+            <textarea name="description" required>{{ product.description }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Category</label>
+            <input type="text" name="category" value="{{ product.category }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Price</label>
+            <input type="number" step="0.01" name="price" value="{{ product.price }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Current Image</label><br>
+            <img src="/static/uploads/product_images/{{ product.image }}" width="160" style="border-radius:14px; border:1px solid #ddd;">
+        </div>
+
+        <div class="form-group">
+            <label>Change Image (optional)</label>
+            <input type="file" name="image" accept="image/*">
+        </div>
+
+        <button class="btn" type="submit">Update Product</button>
+    </form>
+</div>
+{% endblock %}

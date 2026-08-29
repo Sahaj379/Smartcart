@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Cart | SmartCart{% endblock %}
+{% block content %}
+<div class="page-card">
+    <h1 class="page-title">Your Cart</h1>
+
+    {% if not cart %}
+        <p>Your cart is empty.</p>
+        <a class="btn" href="/user/products">Shop Now</a>
+    {% else %}
+    <form method="POST" action="/user/cart/selected">
+        <div class="table-wrap">
+            <table>
+                <tr>
+                    <th>Select</th>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+                {% for pid, item in cart.items() %}
+                <tr>
+                    <td><input type="checkbox" name="selected_items" value="{{ pid }}"></td>
+                    <td><img src="/static/uploads/product_images/{{ item.image }}" width="70" height="70" style="object-fit:cover;border-radius:12px;"></td>
+                    <td>{{ item.name }}</td>
+                    <td>₹{{ item.price }}</td>
+                    <td>
+                        <a class="btn light" href="/user/cart/decrease/{{ pid }}">-</a>
+                        <span style="padding:0 8px;">{{ item.quantity }}</span>
+                        <a class="btn light" href="/user/cart/increase/{{ pid }}">+</a>
+                    </td>
+                    <td>₹{{ item.price * item.quantity }}</td>
+                    <td><a class="btn danger" href="/user/cart/remove/{{ pid }}">Remove</a></td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <div style="margin-top:16px;" class="actions">
+            <button class="btn" type="submit">Proceed with Selected Items</button>
+            <a class="btn light" href="/user/products">Continue Shopping</a>
+        </div>
+    </form>
+
+    <p style="margin-top:16px;"><strong>Grand Total (All Items):</strong> ₹{{ grand_total }}</p>
+    {% endif %}
+</div>
+{% endblock %}

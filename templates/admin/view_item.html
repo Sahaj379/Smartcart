@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}View Product | SmartCart{% endblock %}
+{% block content %}
+<div class="page-card form-card">
+    <h1 class="page-title">Product Details</h1>
+
+    <div class="card" style="padding:0; overflow:hidden;">
+        <img src="/static/uploads/product_images/{{ product.image }}" style="height:320px; width:100%; object-fit:cover;">
+        <div style="padding:18px;">
+            <h2 style="margin-top:0;">{{ product.name }}</h2>
+            <p class="meta">{{ product.category }}</p>
+            <p>{{ product.description }}</p>
+            <h3>₹{{ product.price }}</h3>
+            <div class="actions">
+                <a class="btn" href="/admin/update-item/{{ product.product_id }}">Update</a>
+                <a class="btn danger" href="/admin/delete-item/{{ product.product_id }}" onclick="return confirm('Delete this product?')">Delete</a>
+                <a class="btn light" href="/admin/item-list">Back</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

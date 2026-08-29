@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Admin Profile | SmartCart{% endblock %}
+{% block content %}
+<div class="page-card form-card">
+    <h1 class="page-title">Admin Profile</h1>
+
+    <div class="card" style="margin-bottom:18px;">
+        {% if admin.profile_image %}
+            <img src="/static/uploads/admin_profiles/{{ admin.profile_image }}" style="width:120px;height:120px;border-radius:50%;object-fit:cover;">
+        {% else %}
+            <div class="center small">No profile image</div>
+        {% endif %}
+        <p><strong>Name:</strong> {{ admin.name }}</p>
+        <p><strong>Email:</strong> {{ admin.email }}</p>
+    </div>
+
+    <form method="POST" action="/admin/profile" enctype="multipart/form-data">
+        <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="name" value="{{ admin.name }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" value="{{ admin.email }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>New Password (optional)</label>
+            <input type="password" name="password">
+        </div>
+
+        <div class="form-group">
+            <label>Profile Image (optional)</label>
+            <input type="file" name="profile_image" accept="image/*">
+        </div>
+
+        <button class="btn" type="submit">Update Profile</button>
+    </form>
+</div>
+{% endblock %}

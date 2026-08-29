@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Verify OTP | SmartCart{% endblock %}
+{% block content %}
+<div class="page-card form-card">
+    <h1 class="page-title">Verify OTP</h1>
+
+    <form method="POST" action="/verify-otp">
+        <div class="form-group">
+            <label>Enter OTP</label>
+            <input type="text" name="otp" required>
+        </div>
+
+        <div class="form-group">
+            <label>Create Password</label>
+            <input type="password" name="password" required>
+        </div>
+
+        <button class="btn" type="submit">Verify & Register</button>
+    </form>
+</div>
+{% endblock %}

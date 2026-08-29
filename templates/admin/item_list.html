@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Products | SmartCart{% endblock %}
+{% block content %}
+<div class="page-card">
+    <h1 class="page-title">Product List</h1>
+
+    <div class="actions" style="margin-bottom:14px;">
+        <a class="btn" href="/admin/add-item">Add New Product</a>
+        <a class="btn light" href="/admin-dashboard">Dashboard</a>
+    </div>
+
+    <form method="GET" action="/admin/item-list" class="actions" style="margin-bottom:18px;">
+        <div style="flex:1; min-width:220px;">
+            <input type="text" name="search" placeholder="Search product..." value="{{ request.args.get('search', '') }}">
+        </div>
+        <div style="min-width:220px;">
+            <select name="category">
+                <option value="">All Categories</option>
+                {% for cat in categories %}
+                    <option value="{{ cat.category }}" {% if request.args.get('category') == cat.category %}selected{% endif %}>
+                        {{ cat.category }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <button class="btn" type="submit">Filter</button>
+    </form>
+
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Actions</th>
+            </tr>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.product_id }}</td>
+                <td><img src="/static/uploads/product_images/{{ product.image }}" width="72" height="72" style="object-fit:cover;border-radius:12px;"></td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.category }}</td>
+                <td>₹{{ product.price }}</td>
+                <td>
+                    <div class="actions">
+                        <a class="btn" href="/admin/view-item/{{ product.product_id }}">View</a>
+                        <a class="btn secondary" href="/admin/update-item/{{ product.product_id }}">Update</a>
+                        <a class="btn danger" href="/admin/delete-item/{{ product.product_id }}" onclick="return confirm('Delete this product?')">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+{% endblock %}

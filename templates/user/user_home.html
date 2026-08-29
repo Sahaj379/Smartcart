@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}User Dashboard | SmartCart{% endblock %}
+{% block content %}
+<div class="hero">
+    <h1 class="page-title">Welcome, {{ user_name }}!</h1>
+    <p class="subtitle">Browse products, manage your cart, and track your orders.</p>
+
+    <div class="actions" style="margin-top:18px;">
+        <a class="btn" href="/user/products">Browse Products</a>
+        <a class="btn secondary" href="/user/cart">Cart ({{ session.get('cart')|length if session.get('cart') else 0 }})</a>
+        <a class="btn light" href="/user/my-orders">My Orders</a>
+    </div>
+</div>
+{% endblock %}
